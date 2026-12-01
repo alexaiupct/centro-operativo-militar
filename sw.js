@@ -1,4 +1,4 @@
-const CACHE = "c2-operativo-v2";
+const CACHE = "c2-ejercicio-v3";
 const BASE = new URL("./", self.location).pathname;
 const FILES = [
   BASE,
@@ -7,6 +7,7 @@ const FILES = [
   `${BASE}app.js`,
   `${BASE}manifest.json`,
   `${BASE}icon.svg`,
+  `${BASE}data/ejercicio.json`,
 ];
 
 self.addEventListener("install", event => {
@@ -27,8 +28,14 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.pathname.startsWith("/api/")) return;
   event.respondWith(
-    fetch(event.request).catch(() =>
-      caches.match(event.request).then(value => value || caches.match(`${BASE}index.html`))
+    caches.match(event.request).then(cached =>
+      fetch(event.request).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        }
+        return response;
+      }).catch(() => cached || caches.match(`${BASE}index.html`))
     )
   );
 });

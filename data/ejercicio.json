@@ -1,0 +1,539 @@
+{
+  "titulo": "Centro de Mando de Ejercicio",
+  "avisos": [
+    "Práctica didáctica genérica: no contiene ni reproduce una MEL/MIL o una secuencia oficial. EXCON controla los injects del ejercicio real.",
+    "El mapa es un esquema sin escala y no representa un aeródromo ni autoriza zonas, límites o rutas. Usar solo un plano validado por la dirección.",
+    "La aplicación no almacena teléfonos de emergencia ni sustituye los canales reales acordados. La asistencia urgente no espera autorización del ejercicio."
+  ],
+  "roles": [
+    {"id": "fp-commander", "nombre": "FP Commander / EXCON", "area": "Dirección y control del ejercicio"},
+    {"id": "battle-captain", "nombre": "Battle Captain", "area": "Integra situación, prioriza y eleva decisiones"},
+    {"id": "watch-comms", "nombre": "Watchkeeper de comunicaciones", "area": "Recibe, transmite y confirma mensajes"},
+    {"id": "watch-log", "nombre": "Watchkeeper de bitácora", "area": "Registra hechos, decisiones y resultados"},
+    {"id": "watch-map", "nombre": "Watchkeeper de situación", "area": "Actualiza el esquema y tareas abiertas"},
+    {"id": "a1", "nombre": "A1 · Personal", "area": "Relación, puestos, turnos y recuentos"},
+    {"id": "a2", "nombre": "A2 · Inteligencia", "area": "Supuestos, hechos e información pendiente"},
+    {"id": "a3", "nombre": "A3 · Operaciones", "area": "Secuencia, PM, SOP y seguimiento"},
+    {"id": "a4", "nombre": "A4 · Logística", "area": "Material, transporte y sostenimiento"},
+    {"id": "a6", "nombre": "A6 · CIS", "area": "Medios y comprobación de comunicaciones"}
+  ],
+  "checklists": [
+    {
+      "id": "preparacion",
+      "titulo": "01 · Antes de salir",
+      "items": [
+        {"texto": "Condiciones de uso y límites del espacio confirmados", "rol": "fp-commander"},
+        {"texto": "Plano de trabajo revisado: exclusiones y circulación pendientes de validación", "rol": "a3"},
+        {"texto": "Relación nominal y funciones actualizadas", "rol": "a1"},
+        {"texto": "Turnos, descanso y pernocta coordinados", "rol": "a1"},
+        {"texto": "Transporte, carga y horarios coordinados", "rol": "a4"},
+        {"texto": "Material disponible contrastado con necesidades", "rol": "a4"},
+        {"texto": "Agua, comidas, aseos y residuos previstos", "rol": "a4"},
+        {"texto": "Comunicaciones principal y alternativa comprobadas", "rol": "a6"},
+        {"texto": "Aviso real, contacto y recepción de ayuda definidos en el plan autorizado", "rol": "fp-commander"},
+        {"texto": "SOP y formularios disponibles en papel", "rol": "a3"},
+        {"texto": "Briefing y ensayo de mensajes/relevo realizados", "rol": "a3"},
+        {"texto": "Pendientes tienen responsable y decisión requerida", "rol": "a3"}
+      ]
+    },
+    {
+      "id": "apertura",
+      "titulo": "02 · Apertura y funcionamiento",
+      "items": [
+        {"texto": "Acogida y recuento inicial completados", "rol": "a1"},
+        {"texto": "Briefing de condiciones y límites impartido", "rol": "a3"},
+        {"texto": "Montaje dentro del espacio expresamente autorizado", "rol": "a4"},
+        {"texto": "Restricciones comunicadas y circulación prevista despejada", "rol": "a3"},
+        {"texto": "Puesto de mando, registros y plano de trabajo preparados", "rol": "watch-log"},
+        {"texto": "Enlaces principal y alternativo probados", "rol": "a6"},
+        {"texto": "Funciones y relevos identificados para el turno", "rol": "battle-captain"},
+        {"texto": "Punto de reunión y recepción de ayuda conocidos", "rol": "a3"},
+        {"texto": "Situación real separada de la simulada", "rol": "watch-comms"},
+        {"texto": "Pendientes revisados antes del inicio", "rol": "battle-captain"},
+        {"texto": "Inicio autorizado y anotado por la dirección", "rol": "fp-commander"},
+        {"texto": "Relevos y recuentos sucesivos registrados", "rol": "a1"}
+      ]
+    },
+    {
+      "id": "cierre",
+      "titulo": "03 · Cierre y repliegue",
+      "items": [
+        {"texto": "Fin del ejercicio comunicado a todos", "rol": "fp-commander"},
+        {"texto": "Recuento nominal de salida completado", "rol": "a1"},
+        {"texto": "Material inventariado por responsables", "rol": "a4"},
+        {"texto": "Equipos y accesorios recuperados y comprobados", "rol": "a6"},
+        {"texto": "Faltas o daños documentados", "rol": "a4"},
+        {"texto": "Residuos retirados y espacio revisado", "rol": "a4"},
+        {"texto": "Entrega del espacio coordinada con la autoridad correspondiente", "rol": "fp-commander"},
+        {"texto": "Bitácoras, esquemas, partes y pendientes reunidos", "rol": "watch-log"},
+        {"texto": "Personal y carga comprobados para el regreso", "rol": "a4"},
+        {"texto": "Salida y llegada comunicadas", "rol": "a3"},
+        {"texto": "Observaciones recogidas para la revisión posterior", "rol": "battle-captain"}
+      ]
+    }
+  ],
+  "campos_parte": [
+    "Número y carácter del parte",
+    "Fecha y hora de recepción",
+    "Emisor y medio",
+    "Qué ocurre y referencia de ubicación",
+    "Hechos confirmados y datos pendientes",
+    "Personal o medios afectados",
+    "Acciones realizadas",
+    "Apoyo o decisión solicitados",
+    "Decisión y autoridad que la toma",
+    "Responsable y próxima comprobación",
+    "Resultado comprobado y hora",
+    "Estado: abierto o cerrado"
+  ],
+  "campos_relevo": [
+    "Fecha, hora y puesto",
+    "Persona saliente y entrante",
+    "Personal y puestos cubiertos",
+    "Órdenes y restricciones vigentes",
+    "Incidencias abiertas y decisiones pendientes",
+    "Próxima acción y responsable",
+    "Estado de comunicaciones",
+    "Material y documentación entregados",
+    "Último recuento y discrepancias",
+    "Aceptación del entrante y aviso al PM"
+  ],
+  "preguntas_aar": [
+    "Qué se esperaba: acción y efecto previsto",
+    "Qué ocurrió: información, decisión y resultado observado",
+    "Por qué ocurrió: causa y evidencia",
+    "Qué se cambia, quién lo hará y cómo se verificará"
+  ],
+  "casos": [
+    {
+      "codigo": "SOP-01",
+      "sop": "Acogida y apertura",
+      "categoria": "Preparación",
+      "titulo": "Llegada y recepción incompletas",
+      "descripcion": "El parte de apertura indica llegadas y material por confirmar.",
+      "posicion": [22, 24],
+      "pasos": [
+        {
+          "titulo": "Confirmar personal",
+          "texto": "La relación recibida no coincide con la presencia comunicada. ¿Qué registras?",
+          "opciones": [
+            "Marcar a todos como presentes para acelerar el inicio",
+            "Contrastar incorporaciones, ausencias y limitaciones con A1",
+            "Eliminar del registro los nombres sin respuesta"
+          ],
+          "correcta": 1,
+          "explicacion": "La situación de personal debe quedar contrastada; una ausencia no se convierte en presencia por defecto."
+        },
+        {
+          "titulo": "Recibir material",
+          "texto": "Hay lotes sin responsable identificado.",
+          "opciones": [
+            "Recibirlos contra inventario y dejar responsable/faltas anotados",
+            "Dar por recibido todo lo anunciado",
+            "Repartir los lotes sin actualizar el control"
+          ],
+          "correcta": 0,
+          "explicacion": "A4 contrasta la recepción, el inventario y el responsable de cada lote."
+        },
+        {
+          "titulo": "Elevar el estado de apertura",
+          "texto": "Aún hay una comprobación que condiciona una actividad.",
+          "opciones": [
+            "Iniciar igual y completar el dato después",
+            "Informar estado y pendientes; pedir decisión de inicio o aplazamiento",
+            "Cerrar el pendiente sin evidencia"
+          ],
+          "correcta": 1,
+          "explicacion": "El inicio requiere decisión de dirección; el pendiente que afecta a seguridad mantiene suspendida la actividad afectada."
+        }
+      ]
+    },
+    {
+      "codigo": "SOP-02",
+      "sop": "Funcionamiento del puesto de mando",
+      "categoria": "Puesto de mando",
+      "titulo": "Novedad con datos incompletos",
+      "descripcion": "El PM recibe una novedad; faltan hora, origen o confirmación de varios datos.",
+      "posicion": [50, 20],
+      "pasos": [
+        {
+          "titulo": "Clasificar y aclarar el mensaje",
+          "texto": "El emisor no indica si es una novedad del ejercicio y parte del texto no se entiende.",
+          "opciones": [
+            "Tratarlo como ejercicio, anotar hora y origen, y pedir aclaración",
+            "Completar el mensaje usando lo que suele ocurrir",
+            "Transmitirlo como confirmado para ganar tiempo"
+          ],
+          "correcta": 0,
+          "explicacion": "El Watchkeeper distingue EJERCICIO/REAL, registra hora y origen y pregunta lo que no entiende."
+        },
+        {
+          "titulo": "Separar hechos de supuestos",
+          "texto": "Debes preparar una entrada de bitácora.",
+          "opciones": [
+            "Registrar qué está confirmado, qué falta y quién/qué está afectado",
+            "Mezclar observaciones y conclusiones en un solo hecho",
+            "Omitir acciones ya realizadas"
+          ],
+          "correcta": 0,
+          "explicacion": "El parte separa hechos confirmados de apreciaciones e identifica afectados y acciones previas."
+        },
+        {
+          "titulo": "Asignar seguimiento",
+          "texto": "La decisión requiere coordinación y aún no hay resultado.",
+          "opciones": [
+            "Cerrar el incidente al transmitir la orden",
+            "Asignar responsable, decisión/autoridad y próxima comprobación; confirmar recepción",
+            "Registrar la solicitud como apoyo ya recibido"
+          ],
+          "correcta": 1,
+          "explicacion": "La transmisión no acredita ejecución: se confirma recepción, se hace seguimiento y se verifica el efecto antes de cerrar."
+        }
+      ]
+    },
+    {
+      "codigo": "SOP-03",
+      "sop": "Relevo de personal y puestos",
+      "categoria": "Personal",
+      "titulo": "Cambio de turno sin entrega completa",
+      "descripcion": "Un relevo está previsto, pero hay incidencias y material pendientes.",
+      "posicion": [77, 28],
+      "pasos": [
+        {
+          "titulo": "Preparar la entrega",
+          "texto": "El saliente se dispone a dejar el puesto sin repasar las tareas abiertas.",
+          "opciones": [
+            "Entregar situación, medios, órdenes vigentes, pendientes y próxima acción",
+            "Entregar solo el estado general de la misión",
+            "Permitir que salga y reconstruir lo restante luego"
+          ],
+          "correcta": 0,
+          "explicacion": "El relevo incluye novedades abiertas, órdenes, medios y próxima acción."
+        },
+        {
+          "titulo": "Comprobar comprensión",
+          "texto": "El entrante tiene dudas sobre una orden y el estado de comunicaciones.",
+          "opciones": [
+            "Resolver dudas y comprobar equipo antes de aceptar",
+            "Dar por aceptado el puesto por el mero cambio de hora",
+            "Pedir al entrante que improvise"
+          ],
+          "correcta": 0,
+          "explicacion": "El entrante explica qué debe vigilar y resuelve las dudas antes de aceptar."
+        },
+        {
+          "titulo": "Cerrar el relevo",
+          "texto": "El entrante acepta y el material está contado.",
+          "opciones": [
+            "Registrar hora, saliente, entrante y entrega; avisar al PM",
+            "Dejar el cambio solo en comunicación verbal",
+            "Borrar el nombre del saliente del cuadrante"
+          ],
+          "correcta": 0,
+          "explicacion": "El relevo queda registrado y el PM confirma que el puesto está cubierto."
+        }
+      ]
+    },
+    {
+      "codigo": "SOP-04",
+      "sop": "Accesos y saturación",
+      "categoria": "Coordinación",
+      "titulo": "Entrega no prevista y acumulación",
+      "descripcion": "Se notifica una llegada no incluida en la relación y una posible acumulación simulada.",
+      "posicion": [32, 52],
+      "pasos": [
+        {
+          "titulo": "Validar la llegada",
+          "texto": "La entrega no figura en la relación preparada.",
+          "opciones": [
+            "Comunicarla al PM y esperar decisión sin bloquear circulación",
+            "Autorizarla para evitar demora",
+            "Desviarla por una ruta improvisada"
+          ],
+          "correcta": 0,
+          "explicacion": "Una visita o entrega no prevista se eleva al PM y no entra hasta decisión."
+        },
+        {
+          "titulo": "Gestionar la saturación simulada",
+          "texto": "El supuesto representa varios vehículos acumulados.",
+          "opciones": [
+            "Informar la acumulación y coordinar el orden usando solo condiciones autorizadas",
+            "Usar cualquier zona libre como espera",
+            "Cerrar el acceso y no informar al PM"
+          ],
+          "correcta": 0,
+          "explicacion": "La coordinación valida compatibilidad y espacio; las alternativas no se improvisan."
+        },
+        {
+          "titulo": "Comprobar recuperación",
+          "texto": "El flujo parece normalizado.",
+          "opciones": [
+            "Verificar flujo y acceso de ayuda, y registrar limitaciones persistentes",
+            "Cerrar porque ya no se ve cola",
+            "Retirar todos los controles de participantes"
+          ],
+          "correcta": 0,
+          "explicacion": "El cierre comprueba el procedimiento, la circulación prevista y las limitaciones que continúan."
+        }
+      ]
+    },
+    {
+      "codigo": "SOP-05",
+      "sop": "Fallo de comunicaciones o energía",
+      "categoria": "CIS",
+      "titulo": "Pérdida de un enlace del PM",
+      "descripcion": "Un puesto informa que no puede usar el enlace asignado.",
+      "posicion": [67, 55],
+      "pasos": [
+        {
+          "titulo": "Comprobaciones permitidas",
+          "texto": "El usuario comunica una pérdida de enlace.",
+          "opciones": [
+            "Revisar solo alimentación, batería, conexiones y canal asignado según el equipo",
+            "Manipular la instalación eléctrica",
+            "Cambiar la configuración sin autorización"
+          ],
+          "correcta": 0,
+          "explicacion": "Se realizan comprobaciones básicas permitidas; no se manipulan instalaciones eléctricas."
+        },
+        {
+          "titulo": "Mantener el registro",
+          "texto": "El enlace principal sigue sin estar disponible.",
+          "opciones": [
+            "Usar la alternativa prevista y registrar mensajes en papel si hace falta",
+            "Dar por recibidos los mensajes pendientes",
+            "Suspender toda bitácora hasta recuperar el sistema"
+          ],
+          "correcta": 0,
+          "explicacion": "Se usa el medio alternativo acordado y el PM conserva registros manuales si lo digital falla."
+        },
+        {
+          "titulo": "Verificar recuperación",
+          "texto": "El enlace parece haberse recuperado.",
+          "opciones": [
+            "Probarlo con los afectados, reconciliar registros y comunicar retorno al servicio",
+            "Cerrar sin comprobar otros puestos",
+            "Borrar los apuntes manuales"
+          ],
+          "correcta": 0,
+          "explicacion": "El cierre exige comprobar la función recuperada y conciliar lo anotado en papel y digital."
+        }
+      ]
+    },
+    {
+      "codigo": "SOP-06",
+      "sop": "Gestión de incidencia simulada",
+      "categoria": "CPX / Rock drill",
+      "titulo": "Inject de ejercicio",
+      "descripcion": "EXCON presenta un caso didáctico. El PM debe mantener trazabilidad.",
+      "posicion": [48, 72],
+      "pasos": [
+        {
+          "titulo": "Informar sin añadir hechos",
+          "texto": "Se recibe una situación simulada y aún hay información desconocida.",
+          "opciones": [
+            "Encabezar EJERCICIO y transmitir solo lo observado o facilitado por EXCON",
+            "Añadir detalles plausibles para completar el relato",
+            "Presentar el supuesto como hecho real"
+          ],
+          "correcta": 0,
+          "explicacion": "El parte simulado empieza con EJERCICIO y no inventa información."
+        },
+        {
+          "titulo": "Elevar la decisión",
+          "texto": "Hay impacto posible en varias áreas.",
+          "opciones": [
+            "Identificar función afectada y datos faltantes; consultar áreas y elevar lo que requiera mando",
+            "Emitir una orden definitiva sin autoridad",
+            "Pedir apoyo y anotarlo como ya recibido"
+          ],
+          "correcta": 0,
+          "explicacion": "Battle Captain integra y propone; el PM registra quién decide y qué apoyos se han confirmado."
+        },
+        {
+          "titulo": "Cerrar con evidencia",
+          "texto": "El ejecutor informa que ha terminado.",
+          "opciones": [
+            "Comprobar el resultado o esperar decisión expresa antes del cierre",
+            "Cerrar al recibir el primer mensaje",
+            "Borrar efectos pendientes de EXCON"
+          ],
+          "correcta": 0,
+          "explicacion": "El cierre requiere resultado verificado o decisión expresa; EXCON puede mantener efectos."
+        }
+      ]
+    },
+    {
+      "codigo": "SOP-07",
+      "sop": "Continuidad del PM y recuento",
+      "categoria": "Continuidad",
+      "titulo": "Cambio autorizado de ubicación",
+      "descripcion": "Se representa pérdida de disponibilidad del espacio del PM.",
+      "posicion": [24, 78],
+      "pasos": [
+        {
+          "titulo": "Confirmar la continuidad",
+          "texto": "Se propone trasladar el PM durante el ejercicio.",
+          "opciones": [
+            "Distinguir traslado simulado de evacuación real y elevarlo a la autoridad",
+            "Mover el PM a cualquier espacio disponible",
+            "Priorizar recuperar equipos aunque exista peligro"
+          ],
+          "correcta": 0,
+          "explicacion": "La ubicación alternativa debe estar previamente autorizada; el riesgo real prioriza a las personas."
+        },
+        {
+          "titulo": "Controlar personal y material",
+          "texto": "Hay documentación y equipos en la ubicación anterior.",
+          "opciones": [
+            "Asignar responsables de registros/equipos y hacer recuento de personal",
+            "Dejar que cada persona se desplace por separado",
+            "Recuperar todo antes de contar al personal"
+          ],
+          "correcta": 0,
+          "explicacion": "Se contabiliza personal y se conserva material solo si hacerlo no expone a nadie."
+        },
+        {
+          "titulo": "Restablecer el PM",
+          "texto": "El PM ya está en la ubicación autorizada.",
+          "opciones": [
+            "Probar comunicaciones, informar a puestos y elevar estado y pendientes",
+            "Reanudar sin probar el enlace",
+            "Destruir los registros de la ubicación anterior"
+          ],
+          "correcta": 0,
+          "explicacion": "Continuidad requiere conocer personal y comprobar que el PM puede recibir, decidir, comunicar y registrar."
+        }
+      ]
+    },
+    {
+      "codigo": "SOP-08",
+      "sop": "Incidencia real y suspensión",
+      "categoria": "Seguridad real",
+      "titulo": "Aviso de una incidencia real",
+      "descripcion": "Caso de aula para practicar el reconocimiento de la señal REAL REAL REAL. No representa una emergencia activa.",
+      "posicion": [76, 76],
+      "pasos": [
+        {
+          "titulo": "Interrumpir la actividad afectada",
+          "texto": "En el caso didáctico se anuncia REAL REAL REAL y se describe un peligro.",
+          "opciones": [
+            "Interrumpir lo que pueda agravar la situación y comunicar lugar, naturaleza y afectados",
+            "Continuar hasta que EXCON termine la tarjeta",
+            "Tratarlo como un inject normal de EJERCICIO"
+          ],
+          "correcta": 0,
+          "explicacion": "La señal real tiene prioridad y separa el circuito real del simulado."
+        },
+        {
+          "titulo": "Priorizar ayuda y seguridad",
+          "texto": "La ayuda urgente puede ser necesaria.",
+          "opciones": [
+            "Usar el canal real establecido sin esperar autorización del ejercicio y mantenerse fuera del peligro",
+            "Esperar a que el juego autorice el siguiente paso",
+            "Entrar en la zona o iniciar búsquedas por cuenta propia"
+          ],
+          "correcta": 0,
+          "explicacion": "La asistencia urgente no espera permiso de simulación; no se realizan reingresos ni búsquedas por iniciativa propia."
+        },
+        {
+          "titulo": "Separar registros y reanudar",
+          "texto": "La situación queda bajo coordinación de la dirección.",
+          "opciones": [
+            "Mantener recuento y registro real separado; reanudar solo con comunicación expresa",
+            "Mezclar los hechos reales con el parte simulado",
+            "Reanudar cuando parezca que el peligro ha pasado"
+          ],
+          "correcta": 0,
+          "explicacion": "La dirección coordina suspensión y reanudación; el PM mantiene separados los registros."
+        }
+      ]
+    },
+    {
+      "codigo": "SOP-09",
+      "sop": "Comprobación de efectos de FP",
+      "categoria": "Análisis",
+      "titulo": "Evaluar una medida propuesta",
+      "descripcion": "El grupo propone una medida y debe explicar qué efecto protector espera.",
+      "posicion": [52, 50],
+      "pasos": [
+        {
+          "titulo": "Identificar la función",
+          "texto": "Se propone proteger un elemento sin explicar su relación con la misión.",
+          "opciones": [
+            "Identificar la función y la consecuencia para la misión si se pierde",
+            "Declararlo crítico por precio o nombre",
+            "Confundir el sensor con aquello que observa"
+          ],
+          "correcta": 0,
+          "explicacion": "La criticidad se justifica por la consecuencia para la misión en el escenario."
+        },
+        {
+          "titulo": "Distinguir los conceptos",
+          "texto": "El análisis debe explicar criticidad y vulnerabilidad.",
+          "opciones": [
+            "Criticidad: consecuencia de pérdida; vulnerabilidad: debilidad susceptible",
+            "Ambas significan el valor económico",
+            "Vulnerabilidad es el nombre del equipo"
+          ],
+          "correcta": 0,
+          "explicacion": "El SOP distingue el impacto en la misión de una debilidad que puede afectarla."
+        },
+        {
+          "titulo": "Verificar el efecto",
+          "texto": "La medida ya se ha aplicado en el escenario.",
+          "opciones": [
+            "Comprobar el efecto esperado y registrar riesgo residual para decisión",
+            "Dar por eficaz la medida solo porque está instalada",
+            "Ocultar los riesgos que persisten"
+          ],
+          "correcta": 0,
+          "explicacion": "Una medida debe producir un efecto comprobado; el riesgo residual se eleva."
+        }
+      ]
+    },
+    {
+      "codigo": "SOP-10",
+      "sop": "Cierre y repliegue",
+      "categoria": "Cierre",
+      "titulo": "Finalizar la actividad",
+      "descripcion": "La dirección ha comunicado el fin y quedan tareas de personal, material y documentación.",
+      "posicion": [30, 30],
+      "pasos": [
+        {
+          "titulo": "Controlar salida de personal",
+          "texto": "El equipo propone retirarse por separado.",
+          "opciones": [
+            "Completar recuento nominal y confirmar distribución de regreso",
+            "Permitir salidas individuales sin control",
+            "Registrar solo el total estimado"
+          ],
+          "correcta": 0,
+          "explicacion": "A1 confirma personal y discrepancias antes de la salida."
+        },
+        {
+          "titulo": "Recuperar medios y espacio",
+          "texto": "Hay equipo, residuos y zonas utilizadas por revisar.",
+          "opciones": [
+            "Inventariar por responsable, documentar daños y revisar restitución",
+            "Retirar solo el material más visible",
+            "Dar por entregado el espacio al desmontar el PM"
+          ],
+          "correcta": 0,
+          "explicacion": "El cierre comprende inventario, residuos y entrega coordinada del espacio."
+        },
+        {
+          "titulo": "Completar el cierre",
+          "texto": "El personal está contado, los registros reunidos y el regreso coordinado.",
+          "opciones": [
+            "Comunicar salida/llegada y recoger observaciones para AAR",
+            "Cerrar sin registrar incidencias pendientes",
+            "Eliminar bitácora y partes al terminar"
+          ],
+          "correcta": 0,
+          "explicacion": "El ejercicio solo queda cerrado con personal, material, incidencias y recepción del espacio comprobados."
+        }
+      ]
+    }
+  ]
+}

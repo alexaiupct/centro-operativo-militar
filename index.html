@@ -3,131 +3,232 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b100c">
+  <meta name="theme-color" content="#101712">
+  <meta name="description" content="Simulador docente genérico de CPX/rock drill basado en SOP y checklists.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
-  <title>Centro Operativo Militar</title>
+  <title>Centro de Mando de Ejercicio</title>
 </head>
 <body>
   <header class="topbar">
-    <div><strong>S.C.I.F.</strong><span>SISTEMA CENTRAL DE INTERVENCIÓN</span></div>
-    <div id="status" class="status">SISTEMA EN ESPERA</div>
-    <div class="clock" id="clock">00:00:00</div>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">C2</div>
+      <div>
+        <strong>CENTRO DE MANDO</strong>
+        <span>SIMULADOR DOCENTE · CPX / ROCK DRILL</span>
+      </div>
+    </div>
+    <div class="top-status">
+      <span class="exercise-flag">EJERCICIO</span>
+      <span id="status" class="status" role="status">PREPARACIÓN</span>
+    </div>
+    <div class="header-actions">
+      <time class="clock" id="clock">00:00:00</time>
+      <button id="pause-button" class="button button-outline" type="button">PAUSA EJERCICIO</button>
+      <button id="real-button" class="button button-danger" type="button">REAL REAL REAL</button>
+    </div>
   </header>
 
-  <main class="app-shell">
-    <aside class="side-panel">
-      <div id="incident-info" class="incident-info"></div>
-      <div id="decision" class="decision"></div>
-    </aside>
+  <nav class="primary-nav" aria-label="Secciones de la aplicación">
+    <button class="nav-tab active" data-view="operaciones" type="button">Operaciones</button>
+    <button class="nav-tab" data-view="checklists" type="button">Checklists</button>
+    <button class="nav-tab" data-view="organizacion" type="button">Organización</button>
+    <button class="nav-tab" data-view="bitacora" type="button">Bitácora / partes</button>
+    <button class="nav-tab" data-view="relevo" type="button">Relevo</button>
+    <button class="nav-tab" data-view="aar" type="button">Revisión AAR</button>
+    <span class="nav-note">DATOS GUARDADOS SOLO EN ESTE NAVEGADOR</span>
+  </nav>
 
-    <section class="map-panel" aria-label="Mapa táctico">
-      <div class="map-toolbar">
-        <strong>VÍDEO AÉREO · SATÉLITE ÓPTICO</strong>
-        <span>BASE AÉREA · SECTOR 01</span>
+  <main class="app-main">
+    <section id="view-operaciones" class="app-view active" aria-labelledby="operations-title">
+      <div class="operations-layout">
+        <aside class="control-column panel">
+          <div class="section-kicker">01 / CONTROL DEL EJERCICIO</div>
+          <h1 id="operations-title">Puesto de mando</h1>
+          <p class="panel-intro">Practica el flujo de los SOP. No es una secuencia oficial de injects: EXCON conserva el control del ejercicio real.</p>
+
+          <div class="mission-controls">
+            <button id="start-practice" class="button button-primary" type="button">INICIAR PRÁCTICA ALEATORIA</button>
+            <label for="case-select">Control EXCON · seleccionar caso</label>
+            <div class="inline-controls">
+              <select id="case-select" aria-label="Seleccionar un caso de práctica"></select>
+              <button id="inject-case" class="button button-outline" type="button">INYECTAR</button>
+            </div>
+          </div>
+
+          <div id="incident-info" class="incident-info">
+            <div class="empty-state">
+              <span class="state-symbol" aria-hidden="true">+</span>
+              <strong>Sin caso activo</strong>
+              <span>Inicia una práctica o selecciona un caso desde EXCON.</span>
+            </div>
+          </div>
+          <div id="decision" class="decision"></div>
+          <div id="review-panel" class="review-panel hidden" role="status"></div>
+          <div class="mission-progress">
+            <span>CASOS COMPLETADOS</span>
+            <strong id="progress-value">0 / 0</strong>
+          </div>
+          <button id="export-data" class="text-button" type="button">Exportar registros locales (JSON)</button>
+        </aside>
+
+        <section class="map-panel panel" aria-label="Esquema didáctico de situación">
+          <div class="map-header">
+            <div>
+              <div class="section-kicker">02 / SITUACIÓN</div>
+              <h2>Esquema de trabajo</h2>
+            </div>
+            <span id="map-case-label" class="map-case-label">SIN INJECT</span>
+          </div>
+          <div class="map-disclaimer">
+            ESQUEMA GENÉRICO · SIN ESCALA · NO REPRESENTA UNA INSTALACIÓN REAL
+          </div>
+          <div class="map-stage">
+            <svg id="base-map" viewBox="0 0 1000 650" role="img" aria-labelledby="map-title map-desc">
+              <title id="map-title">Esquema didáctico no geográfico</title>
+              <desc id="map-desc">Zonas de ejemplo sin escala, límites, rutas ni ubicación real. No usar para navegación ni autorización.</desc>
+              <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M40 0H0V40" fill="none" stroke="#39463b" stroke-width="1"/>
+                </pattern>
+                <pattern id="hatch" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="#9e8750" stroke-width="2" opacity=".42"/>
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="1000" height="650" fill="#141d16"/>
+              <rect x="0" y="0" width="1000" height="650" fill="url(#grid)"/>
+              <rect x="52" y="46" width="896" height="558" rx="8" fill="none" stroke="#65735d" stroke-width="2" stroke-dasharray="11 9"/>
+              <text x="74" y="80" class="svg-caption">ÁREA DE TRABAJO PROPUESTA · PENDIENTE DE VALIDACIÓN</text>
+
+              <g class="map-zone">
+                <rect x="105" y="126" width="258" height="150" rx="5"/>
+                <text x="128" y="164" class="zone-id">ZONA A</text>
+                <text x="128" y="193" class="zone-caption">Referencia didáctica</text>
+                <text x="128" y="221" class="zone-note">Sin asignación real</text>
+              </g>
+              <g class="map-zone">
+                <rect x="397" y="126" width="258" height="150" rx="5"/>
+                <text x="420" y="164" class="zone-id">ZONA B</text>
+                <text x="420" y="193" class="zone-caption">Referencia didáctica</text>
+                <text x="420" y="221" class="zone-note">Sin asignación real</text>
+              </g>
+              <g class="map-zone">
+                <rect x="689" y="126" width="205" height="150" rx="5"/>
+                <text x="712" y="164" class="zone-id">ZONA C</text>
+                <text x="712" y="193" class="zone-caption">Referencia didáctica</text>
+                <text x="712" y="221" class="zone-note">Sin asignación real</text>
+              </g>
+              <g class="map-zone map-zone-command">
+                <rect x="215" y="354" width="272" height="148" rx="5"/>
+                <text x="240" y="396" class="zone-id">PM</text>
+                <text x="240" y="426" class="zone-caption">Puesto de mando</text>
+                <text x="240" y="455" class="zone-note">Ubicación solo propuesta</text>
+              </g>
+              <g class="map-zone map-zone-meet">
+                <rect x="573" y="354" width="272" height="148" rx="5"/>
+                <text x="598" y="396" class="zone-id">PUNTO DE REUNIÓN</text>
+                <text x="598" y="426" class="zone-caption">Referencia de aula</text>
+                <text x="598" y="455" class="zone-note">Validar con dirección</text>
+              </g>
+              <rect x="75" y="540" width="850" height="38" rx="3" fill="url(#hatch)" stroke="#9e8750" stroke-dasharray="5 5"/>
+              <text x="500" y="565" text-anchor="middle" class="svg-warning">NO DEFINE RUTAS, ACCESOS, LÍMITES NI PERMISOS</text>
+              <g id="marker-layer"></g>
+            </svg>
+          </div>
+          <div class="map-legend">
+            <span><i class="legend-dot"></i> Caso activo (posición didáctica)</span>
+            <span>Sin GPS · sin navegación · sin datos geográficos</span>
+          </div>
+        </section>
       </div>
-      <div id="map" class="map">
-        <svg id="base-map" viewBox="0 0 1000 700" role="img" aria-label="Mapa de base aérea">
-          <defs>
-            <pattern id="terrain" width="40" height="40" patternUnits="userSpaceOnUse">
-              <rect width="40" height="40" fill="#33412f"/>
-              <circle cx="8" cy="12" r="3" fill="#465943"/>
-              <circle cx="31" cy="28" r="4" fill="#273828"/>
-              <circle cx="22" cy="7" r="2" fill="#52634a"/>
-            </pattern>
-            <pattern id="concrete" width="18" height="18" patternUnits="userSpaceOnUse">
-              <rect width="18" height="18" fill="#777c73"/>
-              <path d="M0 18L18 0M18 18L36 0" stroke="#686d65" stroke-width=".8"/>
-            </pattern>
-          </defs>
-          <rect width="1000" height="700" fill="url(#terrain)"/>
-          <g opacity=".24" stroke="#b4bdab" fill="none">
-            <path d="M0 100H1000M0 200H1000M0 300H1000M0 400H1000M0 500H1000M0 600H1000"/>
-            <path d="M100 0V700M200 0V700M300 0V700M400 0V700M500 0V700M600 0V700M700 0V700M800 0V700M900 0V700"/>
-          </g>
-          <rect x="100" y="285" width="800" height="150" rx="5" fill="url(#concrete)" stroke="#d0d2c4" stroke-width="5"/>
-          <rect x="118" y="300" width="764" height="120" fill="#62675f" stroke="#92978d" stroke-width="2"/>
-          <line x1="135" y1="360" x2="865" y2="360" stroke="#ece8c8" stroke-width="4" stroke-dasharray="20 16"/>
-          <g fill="#ece8c8">
-            <rect x="145" y="320" width="36" height="8"/><rect x="245" y="320" width="36" height="8"/>
-            <rect x="345" y="320" width="36" height="8"/><rect x="445" y="320" width="36" height="8"/>
-            <rect x="545" y="320" width="36" height="8"/><rect x="645" y="320" width="36" height="8"/>
-            <rect x="745" y="320" width="36" height="8"/><rect x="145" y="392" width="36" height="8"/>
-            <rect x="245" y="392" width="36" height="8"/><rect x="345" y="392" width="36" height="8"/>
-            <rect x="445" y="392" width="36" height="8"/><rect x="545" y="392" width="36" height="8"/>
-            <rect x="645" y="392" width="36" height="8"/><rect x="745" y="392" width="36" height="8"/>
-          </g>
-          <text x="500" y="275" text-anchor="middle" fill="#eff0df" font-size="18" font-family="monospace" letter-spacing="4">PISTA 09 / 27</text>
+    </section>
 
-          <g fill="#777f73" stroke="#c1c7b7" stroke-width="3">
-            <rect x="680" y="80" width="210" height="115" rx="4"/>
-            <rect x="680" y="505" width="210" height="115" rx="4"/>
-            <rect x="110" y="505" width="210" height="115" rx="4"/>
-            <rect x="420" y="75" width="135" height="125" rx="4"/>
-          </g>
-          <g fill="#455044" stroke="#aab3a0" stroke-width="2">
-            <rect x="700" y="105" width="170" height="70"/>
-            <rect x="700" y="530" width="170" height="70"/>
-            <rect x="130" y="530" width="170" height="70"/>
-          </g>
-          <g fill="#4c554a" stroke="#d1d6c7">
-            <rect x="440" y="94" width="95" height="88"/>
-            <rect x="458" y="55" width="60" height="38"/>
-          </g>
-          <g fill="#ffcb45" stroke="#b78b28">
-            <circle cx="466" cy="72" r="4"/><circle cx="487" cy="72" r="4"/>
-            <circle cx="508" cy="72" r="4"/>
-          </g>
-
-          <g id="aircraft" fill="#bcc2b3" stroke="#edf0e4" stroke-width="2">
-            <g transform="translate(185 360)">
-              <polygon points="-32,0 -8,-8 -8,-22 8,-22 8,-8 32,0 8,8 8,20 -8,20 -8,8"/>
-            </g>
-            <g transform="translate(330 360)">
-              <polygon points="-32,0 -8,-8 -8,-22 8,-22 8,-8 32,0 8,8 8,20 -8,20 -8,8"/>
-            </g>
-            <g transform="translate(710 360)">
-              <polygon points="-32,0 -8,-8 -8,-22 8,-22 8,-8 32,0 8,8 8,20 -8,20 -8,8"/>
-            </g>
-          </g>
-
-          <g fill="#d7dbcf" stroke="#69745f" stroke-width="2">
-            <rect x="28" y="28" width="944" height="644" fill="none"/>
-          </g>
-          <g id="marker-layer"></g>
-        </svg>
+    <section id="view-checklists" class="app-view" aria-labelledby="checklists-title">
+      <div class="page-heading">
+        <div><div class="section-kicker">03 / CONTROL PREVIO Y CIERRE</div><h1 id="checklists-title">Checklists</h1></div>
+        <div class="checklist-legend"><span><b>V</b> Verificado</span><span><b>P</b> Pendiente</span><span><b>NA</b> No aplicable</span></div>
       </div>
+      <p class="notice-line">Cada elemento empieza pendiente. Para marcar V, registra responsable y evidencia; una casilla vacía nunca equivale a verificado.</p>
+      <div id="checklist-groups" class="checklist-groups"></div>
+    </section>
+
+    <section id="view-organizacion" class="app-view" aria-labelledby="organization-title">
+      <div class="page-heading">
+        <div><div class="section-kicker">04 / ORGANIZACIÓN</div><h1 id="organization-title">Roles y áreas</h1></div>
+      </div>
+      <p class="notice-line">Asigna nombres solo para esta sesión local. No se guardan ni simulan teléfonos. Los canales y contactos reales deben proceder del plan autorizado.</p>
+      <div id="role-grid" class="role-grid"></div>
+    </section>
+
+    <section id="view-bitacora" class="app-view" aria-labelledby="log-title">
+      <div class="page-heading">
+        <div><div class="section-kicker">05 / REGISTRO DEL PM</div><h1 id="log-title">Bitácora y partes</h1></div>
+        <button id="download-log" class="button button-outline" type="button">DESCARGAR JSON</button>
+      </div>
+      <p class="notice-line">Distingue EJERCICIO y REAL. Registra hechos confirmados, datos pendientes, decisiones, responsable, próxima comprobación y resultado.</p>
+      <form id="report-form" class="form-panel">
+        <h2>Nuevo parte</h2>
+        <div class="form-grid">
+          <label>Número y carácter<input name="numero" required placeholder="Ej. 01 · EJERCICIO"></label>
+          <label>Emisor y medio<input name="emisor" required placeholder="Rol / medio utilizado"></label>
+          <label class="span-2">Hecho y referencia de ubicación<textarea name="hecho" required rows="2"></textarea></label>
+          <label>Confirmado<textarea name="confirmado" rows="2"></textarea></label>
+          <label>Pendiente de confirmar<textarea name="pendiente" rows="2"></textarea></label>
+          <label>Personal o medios afectados<input name="afectados"></label>
+          <label>Acciones realizadas<input name="acciones"></label>
+          <label>Apoyo o decisión solicitados<input name="apoyo"></label>
+          <label>Autoridad que decide<input name="autoridad"></label>
+          <label>Responsable / próxima comprobación<input name="seguimiento"></label>
+          <label>Resultado comprobado<input name="resultado"></label>
+          <label>Estado<select name="estado"><option value="Abierto">Abierto</option><option value="Cerrado">Cerrado</option></select></label>
+        </div>
+        <button class="button button-primary" type="submit">REGISTRAR PARTE</button>
+      </form>
+      <div id="log-list" class="record-list" aria-live="polite"></div>
+    </section>
+
+    <section id="view-relevo" class="app-view" aria-labelledby="handover-title">
+      <div class="page-heading"><div><div class="section-kicker">06 / CONTINUIDAD</div><h1 id="handover-title">Entrega de turno</h1></div></div>
+      <p class="notice-line">El entrante confirma comprensión, medios y pendientes; el relevo no se considera aceptado hasta avisar al PM.</p>
+      <form id="handover-form" class="form-panel">
+        <div id="handover-fields" class="form-grid"></div>
+        <button class="button button-primary" type="submit">REGISTRAR RELEVO</button>
+      </form>
+      <div id="handover-list" class="record-list"></div>
+    </section>
+
+    <section id="view-aar" class="app-view" aria-labelledby="aar-title">
+      <div class="page-heading"><div><div class="section-kicker">07 / APRENDIZAJE</div><h1 id="aar-title">Revisión posterior · AAR</h1></div></div>
+      <p class="notice-line">Revisión de aula: comparar lo previsto y lo observado, explicar causas con evidencia y acordar cambios verificables.</p>
+      <form id="aar-form" class="form-panel">
+        <div id="aar-fields" class="form-grid"></div>
+        <label>Responsable y fecha de revisión<input name="responsable" required></label>
+        <button class="button button-primary" type="submit">GUARDAR REVISIÓN</button>
+      </form>
+      <div id="aar-list" class="record-list"></div>
     </section>
   </main>
 
-  <dialog id="phone-dialog" class="phone-dialog">
-    <div class="phone">
-      <div class="phone-status"><span>09:41</span><span>▲  LTE  100%</span></div>
-      <div class="phone-screen">
-        <p id="call-state" class="call-state">SIN LLAMADA</p>
-        <div id="dial-number" class="dial-number"></div>
-        <p id="call-response" class="call-response"></p>
-        <div id="dial-view" class="dial-view">
-          <div class="keypad">
-            <button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button>
-            <button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button>
-            <button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button>
-            <button id="backspace-key">⌫</button><button data-digit="0">0</button><button id="call-key">☎</button>
-          </div>
-        </div>
-        <div id="agenda-view" class="agenda-view hidden"></div>
-      </div>
-      <nav class="phone-nav">
-        <button id="dial-tab" class="active" type="button">Marcador</button>
-        <button id="agenda-tab" type="button">Agenda</button>
-        <button id="hangup-key" class="hangup" type="button">Colgar</button>
-      </nav>
+  <dialog id="real-dialog" class="real-dialog" aria-labelledby="real-title">
+    <div class="dialog-kicker">CIRCUITO REAL · NO ES UN CANAL DE EMERGENCIA</div>
+    <h2 id="real-title">REAL REAL REAL</h2>
+    <p>La aplicación ha pausado la simulación y conserva el estado. Si se trata de una situación real:</p>
+    <ol>
+      <li>Interrumpe la actividad afectada y avisa al profesor/dirección por el canal real establecido.</li>
+      <li>Solicita ayuda urgente por el canal real previsto, sin esperar autorización del ejercicio.</li>
+      <li>Mantente fuera del peligro; no inicies búsquedas o reingresos por cuenta propia.</li>
+      <li>Separa el registro real del simulado. No reanudes hasta recibir autorización expresa.</li>
+    </ol>
+    <p class="real-warning">Esta página no llama a emergencias, no conoce tu ubicación y no sustituye el plan autorizado.</p>
+    <div class="dialog-actions">
+      <button id="close-real-dialog" class="button button-outline" type="button">MANTENER PAUSA</button>
+      <button id="confirm-resume" class="button button-danger" type="button">RESPONSABLE CONFIRMA REANUDACIÓN</button>
     </div>
   </dialog>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./app.js"></script>
 </body>
 </html>

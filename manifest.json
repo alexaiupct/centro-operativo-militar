@@ -1,14 +1,14 @@
 {
-  "name": "Centro Operativo Militar",
-  "short_name": "C.O.M.",
-  "description": "Sistema central de intervención en base aérea.",
+  "name": "Centro de Mando de Ejercicio",
+  "short_name": "C2 Ejercicio",
+  "description": "Simulador docente genérico de CPX y rock drill basado en SOP y checklists.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "orientation": "landscape",
-  "background_color": "#0b100c",
-  "theme_color": "#0b100c",
+  "orientation": "any",
+  "background_color": "#0c120e",
+  "theme_color": "#101712",
   "icons": [
     {
       "src": "./icon.svg",
