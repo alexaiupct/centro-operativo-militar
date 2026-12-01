@@ -1,13 +1,13 @@
-const CACHE = "c2-ejercicio-v3";
+const CACHE = "c2-ejercicio-v4";
 const BASE = new URL("./", self.location).pathname;
 const FILES = [
   BASE,
   `${BASE}index.html`,
-  `${BASE}style.css`,
-  `${BASE}app.js`,
+  `${BASE}style.css?v=4`,
+  `${BASE}app.js?v=4`,
   `${BASE}manifest.json`,
   `${BASE}icon.svg`,
-  `${BASE}data/ejercicio.json`,
+  `${BASE}data/ejercicio.json?v=4`,
 ];
 
 self.addEventListener("install", event => {

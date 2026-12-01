@@ -60,7 +60,7 @@ function saveLocalData() {
 async function initialize() {
   loadLocalData();
   try {
-    const response = await fetch("./data/ejercicio.json");
+    const response = await fetch("./data/ejercicio.json?v=4");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.data = await response.json();
   } catch (error) {
@@ -89,7 +89,7 @@ async function initialize() {
   setInterval(updateClock, 1000);
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch((error) => {
+    navigator.serviceWorker.register("./sw.js?v=4", { updateViaCache: "none" }).catch((error) => {
       console.error("No se pudo registrar el modo sin conexión.", error);
       toast("El modo sin conexión no está disponible en este momento.");
     });
